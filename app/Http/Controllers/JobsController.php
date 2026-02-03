@@ -31,6 +31,7 @@ class JobsController extends Controller
         {
             $jobs = $jobs->where('category_id',$request->category);
         }
+<<<<<<< HEAD
         $jobTypeArray = [];
         if(!empty($request->jobType))
         {
@@ -41,16 +42,27 @@ class JobsController extends Controller
         {
             $jobs = $jobs->where('experience',$request->experience);
         }   
+=======
+        if(!empty($request->jobType))
+        {
+            $jobs = $jobs->where('category_id',$request->jobType);
+        }    
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
         $jobs = $jobs->with(['jobType','category'])
         ->orderBy('created_at', 'desc')
         ->paginate(9);
 
         return view("front.jobs",
         ["categories"=> $categories,
+<<<<<<< HEAD
                 "jobTypes"=> $jobTypes,'jobs'=>$jobs,
                 'jobTypeArray'=>$jobTypeArray]);
     }
     
+=======
+                "jobTypes"=> $jobTypes,'jobs'=>$jobs]);
+    }
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
     public function detail($id)
     {
         echo $id;

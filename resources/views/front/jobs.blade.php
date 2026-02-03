@@ -9,8 +9,13 @@
             <div class="col-6 col-md-2">
                 <div class="align-end">
                     <select name="sort" id="sort" class="form-control">
+<<<<<<< HEAD
                         <option value="latest">Latest</option>
                         <option value="oldest">Oldest</option>
+=======
+                        <option value="">Latest</option>
+                        <option value="">Oldest</option>
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
                     </select>
                 </div>
             </div>
@@ -22,12 +27,20 @@
                     <form action="" name="searchForm" id="searchForm">
                         <div class="mb-4">
                             <h2>Keywords</h2>
+<<<<<<< HEAD
                             <input value="{{ Request::get('keyword') }}" type="text" name="keyword" id="keyword" placeholder="Keywords" class="form-control">
+=======
+                            <input type="text" name="keyword" id="keyword" placeholder="Keywords" class="form-control">
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
                         </div>
     
                         <div class="mb-4">
                             <h2>Location</h2>
+<<<<<<< HEAD
                             <input value="{{ Request::get('location') }}" type="text" name="location" id="location" placeholder="Location" class="form-control">
+=======
+                            <input type="text" name="location" id="location" placeholder="Location" class="form-control">
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
                         </div>
     
                         <div class="mb-4">
@@ -36,7 +49,11 @@
                                 <option value="-1">Select a Category</option>
                                     @if ($categories->isNotEmpty())
                                         @foreach ($categories as $category )
+<<<<<<< HEAD
                                             <option {{ (Request::get('category')==$category->id) ?'selected':'' }}value="{{ $category->id }}">{{ $category->name }}</option>
+=======
+                                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
                                         @endforeach
                                     @endif
                             </select>
@@ -47,7 +64,11 @@
                             @if ($jobTypes->isNotEmpty())
                                 @foreach ($jobTypes as $jobType)
                                     <div class="form-check mb-2"> 
+<<<<<<< HEAD
                                         <input {{ (in_array($jobType->id,$jobTypeArray))? 'checked':'' }} class="form-check-input " name="job_type" type="checkbox" value="{{ $jobType->id }}" id="job-type-{{ $jobType->id }}">    
+=======
+                                        <input class="form-check-input " name="job_type" type="checkbox" value="{{ $jobType->id }}" id="job-type-{{ $jobType->id }}">    
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
                                         <label class="form-check-label " for="job-type-{{ $jobType->id }} ">{{ $jobType->name }}</label>
                                     </div>
                                 @endforeach
@@ -61,6 +82,7 @@
                             <h2>Experience</h2>
                             <select name="experience" id="experience" class="form-control">
                                 <option value="">Select Experience</option>
+<<<<<<< HEAD
                                 <option value="1 " {{ (Request::get('experience')==1 ) ? 'selected' : ''}}>1 Year</option>
                                 <option value="2 " {{ (Request::get('experience')==2 ) ? 'selected' : ''}}>2 Years</option>
                                 <option value="3 " {{ (Request::get('experience')==3 ) ? 'selected' : ''}}>3 Years</option>
@@ -75,6 +97,21 @@
                             </select>
                         </div> 
                         <button type="submit" class="btn btn-primary">Search</button>     
+=======
+                                <option value="">1 Year</option>
+                                <option value="">2 Years</option>
+                                <option value="">3 Years</option>
+                                <option value="">4 Years</option>
+                                <option value="">5 Years</option>
+                                <option value="">6 Years</option>
+                                <option value="">7 Years</option>
+                                <option value="">8 Years</option>
+                                <option value="">9 Years</option>
+                                <option value="">10 Years</option>
+                                <option value="">10+ Years</option>
+                            </select>
+                        </div>      
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
                     </form>              
                 </div>
             </div>
@@ -98,8 +135,13 @@
                                                 <span class="fw-bolder"><i class="fa fa-clock-o"></i></span>
                                                 <span class="ps-1">{{ $job->jobType->name }}</span>
                                             </p>
+<<<<<<< HEAD
                                             <p>Keywords:{{ $job->keywords }}</p>
                                             <p>Category:{{ $job->category->name }}</p>
+=======
+                                            <p>{{ $job->keywords }}</p>
+                                            <p>{{ $job->category->name }}</p>
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
                                             @if (!is_null($job->salary))
                                                 <p class="mb-0">
                                                     <span class="fw-bolder"><i class="fa fa-usd"></i></span>
@@ -134,6 +176,7 @@
         </div>
     </div>
 </section>
+<<<<<<< HEAD
 @endsection
 @section('customJs')
     <script>
@@ -170,4 +213,6 @@
            window.location.href = url;
         })
     </script>
+=======
+>>>>>>> 1fc5cad84b044f17bd83fe366b6110b35bc216a9
 @endsection
